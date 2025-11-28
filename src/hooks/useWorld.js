@@ -2,13 +2,13 @@ import { create } from "zustand";
 import { Vector3 } from "three";
 import { SAMPLE_AVATARS_LIST } from "../data/sampleData";
 
-export const GRID_CELL_SIZE = 10;
+export const GRID_CELL_SIZE = 14.88;
 export const HALF_GRID_CELL_SIZE = GRID_CELL_SIZE / 2;
 
 const useWorld = create((set, get) => ({
   avatar: SAMPLE_AVATARS_LIST[0],
   setAvatar: (avatar) => set({ avatar }),
-  avatarPosition: new Vector3(0, -2, 0),
+  avatarPosition: new Vector3(0, 0, 0),
   gridPosition: { x: 0, y: 0 },
   gridSize: { x: 3, y: 3 },
 
@@ -26,6 +26,11 @@ const useWorld = create((set, get) => ({
     }
     get().avatarPosition.copy(position);
   },
+  gl: null,
+  setGl: (gl) => set({ gl }),
+  photos: {},
+  hoveredFrame: null,
+  setHoveredFrame: (frame) => set({ hoveredFrame: frame }),
 }));
 
 export default useWorld;

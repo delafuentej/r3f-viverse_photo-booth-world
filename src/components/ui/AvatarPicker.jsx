@@ -3,7 +3,7 @@ import useWorld from "../../hooks/useWorld";
 import { SAMPLE_AVATARS_LIST } from "../../data/sampleData";
 
 const AvatarPicker = () => {
-  const avatarList = useViverseAvatarList() || SAMPLE_AVATARS_LIST; // Custom hook to fetch available avatars
+  const avatarList = useViverseAvatarList() || SAMPLE_AVATARS_LIST; // ; // || SAMPLE_AVATARS_LIST// Custom hook to fetch available avatars
   console.log("avatarList", avatarList);
 
   const avatar = useWorld((state) => state.avatar);

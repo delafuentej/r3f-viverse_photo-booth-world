@@ -1,6 +1,7 @@
-import { BvhPhysicsBody, PrototypeBox } from "@react-three/viverse";
+import { BvhPhysicsBody } from "@react-three/viverse";
 import { Text } from "@react-three/drei";
-
+import Room from "./Room";
+import { FrameColliders } from "./FrameColliders";
 import useWorld, {
   GRID_CELL_SIZE,
   HALF_GRID_CELL_SIZE,
@@ -25,17 +26,16 @@ const InfiniteWorld = ({ ...props }) => {
             <group
               key={`${x}-${y}`}
               position={[
-                x * GRID_CELL_SIZE + gridPosition.x * GRID_CELL_SIZE,
+                x * GRID_CELL_SIZE + gridPosition.x * GRID_CELL_SIZE, //,
                 0,
-                y * GRID_CELL_SIZE + gridPosition.y * GRID_CELL_SIZE,
+                y * GRID_CELL_SIZE + gridPosition.y * GRID_CELL_SIZE, //
               ]}
             >
+              {gridPosition.x === roomX && gridPosition.y === roomY && (
+                <FrameColliders />
+              )}
               <BvhPhysicsBody kinematic>
-                <PrototypeBox
-                  color="#ffffff"
-                  scale={[10, 0.5, 10]}
-                  position={[0, -0.26, 0]}
-                />
+                <Room x={roomX} y={roomY} />
               </BvhPhysicsBody>
               <Text
                 fontSize={1}
